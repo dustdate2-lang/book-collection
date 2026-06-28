@@ -1,0 +1,49 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+}
+
+body {
+  @apply bg-paper text-ink antialiased;
+}
+
+/* フォーム要素の共通スタイル（落ち着いた図書館風・十分なタップ領域） */
+@layer components {
+  .field-label {
+    @apply mb-1 block text-sm font-medium text-ink;
+  }
+
+  .field-input {
+    @apply w-full rounded-md border border-shelf/30 bg-white px-3 py-2 text-base text-ink
+      shadow-sm outline-none transition focus:border-shelf focus:ring-2 focus:ring-shelf/30
+      disabled:cursor-not-allowed disabled:bg-paper;
+  }
+
+  .field-error {
+    @apply mt-1 text-sm text-red-700;
+  }
+
+  .btn {
+    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-md px-4 py-2 text-base
+      font-medium transition focus:outline-none focus:ring-2 focus:ring-shelf/40 disabled:opacity-50;
+  }
+
+  .btn-primary {
+    @apply btn bg-shelf text-paper hover:bg-shelf/90;
+  }
+
+  .btn-secondary {
+    @apply btn border border-shelf/40 bg-white text-ink hover:bg-paper;
+  }
+
+  .btn-danger {
+    @apply btn bg-red-700 text-white hover:bg-red-800;
+  }
+
+  .card {
+    @apply rounded-lg border border-shelf/15 bg-white shadow-sm;
+  }
+}

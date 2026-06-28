@@ -1,0 +1,51 @@
+# dependencies
+/node_modules
+/.pnp
+.pnp.*
+
+# next.js
+/.next/
+/out/
+next-env.d.ts
+
+# production
+/build
+
+# misc
+.DS_Store
+*.pem
+
+# debug / logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+*.log
+
+# 環境変数（実際の値は絶対にコミットしない。.env.example のみ公開する）
+.env
+.env*.local
+.env.local
+.env.development
+.env.production
+
+# データベース（ローカルのSQLiteファイルや実データは公開しない）
+*.db
+*.db-journal
+*.sqlite
+*.sqlite3
+/prisma/dev.db
+/prisma/*.db
+
+# テスト・カバレッジ
+/coverage
+/test-results/
+/playwright-report/
+/playwright/.cache/
+
+# typescript
+*.tsbuildinfo
+
+# editor
+.vscode/*
+!.vscode/extensions.json
+.idea

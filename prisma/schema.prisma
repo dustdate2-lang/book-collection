@@ -1,0 +1,55 @@
+// 蔵書管理サイト Prisma スキーマ
+// MVPでは開発容易性と再現性を優先し SQLite を採用する（仕様21.6で許容）。
+// PostgreSQL へ移行する場合は datasource の provider と DATABASE_URL を変更する。
+// SQLite は enum 非対応のため、format / readingStatus は文字列で保持し、
+// アプリ側（Zod・TypeScriptのunion型）で値を制約する。
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Book {
+  id              String    @id @default(uuid())
+  isbn            String? // 正規化済み(ハイフン・空白なし、可能ならISBN-13)。一意性はアプリ側で担保
+  title           String
+  subtitle        String?
+  authors         String? // MVPでは一つの文字列
+  publisher       String?
+  publishedDate   String? // 精度に幅があるため元文字列で保存（仕様21.2）
+  coverImageUrl   String?
+  format          String // PHYSICAL | EBOOK
+  storageLocation String?
+  purchaseDate    DateTime?
+  readingStatus   String    @default("UNREAD") // UNREAD | READING | COMPLETED | PAUSED
+  reviewMemo      String?
+  managementMemo  String?
+  isFavorite      Boolean   @default(false)
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+  deletedAt       DateTime? // 論理削除。null なら有効
+
+  bookTags BookTag[]
+
+  @@index([deletedAt])
+  @@index([isbn])
+}
+
+model Tag {
+  id       String    @id @default(uuid())
+  name     String    @unique
+  bookTags BookTag[]
+}
+
+model BookTag {
+  bookId String
+  tagId  String
+  book   Book   @relation(fields: [bookId], references: [id], onDelete: Cascade)
+  tag    Tag    @relation(fields: [tagId], references: [id], onDelete: Cascade)
+
+  @@id([bookId, tagId])
+}
